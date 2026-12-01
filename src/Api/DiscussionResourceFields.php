@@ -7,13 +7,13 @@
 namespace ErnestDefoe\Classifieds\Api;
 
 use Carbon\Carbon;
-use Flarum\Api\Context;
-use Flarum\Api\Schema;
 use ErnestDefoe\Classifieds\Event\ListingWasBumped;
 use ErnestDefoe\Classifieds\Event\ListingWasMarkedSold;
 use ErnestDefoe\Classifieds\Event\ListingWasReopened;
 use ErnestDefoe\Classifieds\Listing;
 use ErnestDefoe\Classifieds\ListingValidator;
+use Flarum\Api\Context;
+use Flarum\Api\Schema;
 use Flarum\Discussion\Discussion;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;

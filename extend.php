@@ -4,8 +4,6 @@
  * This file is part of ramon/classifieds.
  */
 
-use Flarum\Api\Endpoint;
-use Flarum\Api\Resource;
 use ErnestDefoe\Classifieds\Access;
 use ErnestDefoe\Classifieds\Api\Controller\ListingScreenshotsController;
 use ErnestDefoe\Classifieds\Api\Controller\OfferedSeatMapsController;
@@ -23,6 +21,8 @@ use ErnestDefoe\Classifieds\Listener\SyncClassifiedsTagsFromSettings;
 use ErnestDefoe\Classifieds\Listing;
 use ErnestDefoe\Classifieds\Post\ListingBumpedPost;
 use ErnestDefoe\Classifieds\Post\ListingStatusChangedPost;
+use Flarum\Api\Endpoint;
+use Flarum\Api\Resource;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend;
 use Flarum\Tags\Tag;
