@@ -141,4 +141,10 @@ return [
         ->get('/classifieds/seatmaps/{id:[0-9]+}', 'classifieds.seatmaps.show', SeatMapController::class)
         ->patch('/classifieds/seatmaps/{id:[0-9]+}', 'classifieds.seatmaps.update', SeatMapController::class)
         ->delete('/classifieds/seatmaps/{id:[0-9]+}', 'classifieds.seatmaps.delete', SeatMapController::class),
+
+    // Listeners written for the old Flarum\Classifieds\ spelling (before this release) still hear each event once.
+    (new \Flarum\Extend\Event())
+        ->listen(\ErnestDefoe\Classifieds\Event\ListingWasBumped::class, \ErnestDefoe\Classifieds\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Classifieds\Event\ListingWasMarkedSold::class, \ErnestDefoe\Classifieds\Listener\OldEventNames::class)
+        ->listen(\ErnestDefoe\Classifieds\Event\ListingWasReopened::class, \ErnestDefoe\Classifieds\Listener\OldEventNames::class),
 ];
