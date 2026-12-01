@@ -57,7 +57,10 @@
                 "name": "fas fa-tag",
                 "backgroundColor": "#15B715",
                 "color": "#fff"
-            }
+            },
+            "optional-dependencies": [
+                "flarum/tags"
+            ]
         }
     },
     "scripts": {
