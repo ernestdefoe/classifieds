@@ -4,9 +4,9 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Event;
+namespace ErnestDefoe\Classifieds\Event;
 
-use Flarum\Classifieds\Listing;
+use ErnestDefoe\Classifieds\Listing;
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;
 

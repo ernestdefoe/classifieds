@@ -4,10 +4,10 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Console;
+namespace ErnestDefoe\Classifieds\Console;
 
 use Carbon\Carbon;
-use Flarum\Classifieds\Listing;
+use ErnestDefoe\Classifieds\Listing;
 use Flarum\Console\AbstractCommand;
 use Flarum\Discussion\Discussion;
 use Flarum\Foundation\Paths;

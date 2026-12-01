@@ -4,7 +4,7 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Post;
+namespace ErnestDefoe\Classifieds\Post;
 
 use Carbon\Carbon;
 use Flarum\Post\AbstractEventPost;

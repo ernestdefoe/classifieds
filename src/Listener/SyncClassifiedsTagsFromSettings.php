@@ -4,7 +4,7 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Listener;
+namespace ErnestDefoe\Classifieds\Listener;
 
 use Flarum\Settings\Event\Saved;
 use Flarum\Settings\SettingsRepositoryInterface;

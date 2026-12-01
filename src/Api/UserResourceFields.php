@@ -4,7 +4,7 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Api;
+namespace ErnestDefoe\Classifieds\Api;
 
 use Flarum\Api\Schema;
 

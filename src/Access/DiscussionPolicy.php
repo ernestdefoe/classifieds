@@ -4,7 +4,7 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Access;
+namespace ErnestDefoe\Classifieds\Access;
 
 use Carbon\Carbon;
 use Flarum\Discussion\Discussion;

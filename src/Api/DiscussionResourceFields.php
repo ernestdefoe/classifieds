@@ -4,16 +4,16 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Api;
+namespace ErnestDefoe\Classifieds\Api;
 
 use Carbon\Carbon;
 use Flarum\Api\Context;
 use Flarum\Api\Schema;
-use Flarum\Classifieds\Event\ListingWasBumped;
-use Flarum\Classifieds\Event\ListingWasMarkedSold;
-use Flarum\Classifieds\Event\ListingWasReopened;
-use Flarum\Classifieds\Listing;
-use Flarum\Classifieds\ListingValidator;
+use ErnestDefoe\Classifieds\Event\ListingWasBumped;
+use ErnestDefoe\Classifieds\Event\ListingWasMarkedSold;
+use ErnestDefoe\Classifieds\Event\ListingWasReopened;
+use ErnestDefoe\Classifieds\Listing;
+use ErnestDefoe\Classifieds\ListingValidator;
 use Flarum\Discussion\Discussion;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Flarum\User\User;

@@ -19,7 +19,7 @@
 $site = require '/var/www/html/site.php';
 $site->bootApp();
 
-use Flarum\Classifieds\SeatMap;
+use ErnestDefoe\Classifieds\SeatMap;
 
 $src = '/tmp/evenue';
 $manifest = json_decode(file_get_contents("$src/manifest.json"), true);

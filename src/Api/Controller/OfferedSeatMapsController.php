@@ -4,9 +4,9 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Api\Controller;
+namespace ErnestDefoe\Classifieds\Api\Controller;
 
-use Flarum\Classifieds\SeatMap;
+use ErnestDefoe\Classifieds\SeatMap;
 use Laminas\Diactoros\Response\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;

@@ -4,7 +4,7 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds;
+namespace ErnestDefoe\Classifieds;
 
 use Carbon\Carbon;
 use Flarum\Database\AbstractModel;

@@ -38,12 +38,13 @@
     "homepage": "https://github.com/ram0ng1/classifieds",
     "autoload": {
         "psr-4": {
-            "Flarum\\Classifieds\\": "src/"
-        }
+            "ErnestDefoe\\Classifieds\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Flarum\\Classifieds\\Tests\\": "tests/"
+            "ErnestDefoe\\Classifieds\\Tests\\": "tests/"
         }
     },
     "extra": {

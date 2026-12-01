@@ -4,10 +4,10 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Api\Controller;
+namespace ErnestDefoe\Classifieds\Api\Controller;
 
-use Flarum\Classifieds\Listing;
-use Flarum\Classifieds\SeatMap;
+use ErnestDefoe\Classifieds\Listing;
+use ErnestDefoe\Classifieds\SeatMap;
 use Flarum\Foundation\Paths;
 use Flarum\Http\Exception\RouteNotFoundException;
 use Flarum\Http\RequestUtil;

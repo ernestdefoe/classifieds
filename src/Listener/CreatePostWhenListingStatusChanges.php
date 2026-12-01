@@ -4,14 +4,14 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds\Listener;
+namespace ErnestDefoe\Classifieds\Listener;
 
-use Flarum\Classifieds\Event\ListingWasBumped;
-use Flarum\Classifieds\Event\ListingWasMarkedSold;
-use Flarum\Classifieds\Event\ListingWasReopened;
-use Flarum\Classifieds\Listing;
-use Flarum\Classifieds\Post\ListingBumpedPost;
-use Flarum\Classifieds\Post\ListingStatusChangedPost;
+use ErnestDefoe\Classifieds\Event\ListingWasBumped;
+use ErnestDefoe\Classifieds\Event\ListingWasMarkedSold;
+use ErnestDefoe\Classifieds\Event\ListingWasReopened;
+use ErnestDefoe\Classifieds\Listing;
+use ErnestDefoe\Classifieds\Post\ListingBumpedPost;
+use ErnestDefoe\Classifieds\Post\ListingStatusChangedPost;
 use Flarum\Discussion\Discussion;
 use Flarum\User\User;
 

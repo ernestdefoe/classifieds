@@ -4,7 +4,7 @@
  * This file is part of ramon/classifieds.
  */
 
-namespace Flarum\Classifieds;
+namespace ErnestDefoe\Classifieds;
 
 /**
  * An import that did not happen, and precisely why.
