@@ -2,6 +2,7 @@
 
 namespace ErnestDefoe\Classifieds\Tests\integration;
 
+use ErnestDefoe\Classifieds\Listener\CreatePostWhenListingStatusChanges;
 use Flarum\Extend;
 use Flarum\Testing\integration\TestCase;
 use Illuminate\Contracts\Events\Dispatcher;
@@ -34,7 +35,15 @@ class OldEventNamesTest extends TestCase
         $this->extend($event);
         $this->extension('flarum-tags', 'ernestdefoe-classifieds');
 
-        $events = $this->app()->getContainer()->make(Dispatcher::class);
+        $container = $this->app()->getContainer();
+        // Classifieds' own listener posts a status reply and needs a real listing: stand it in, as this
+        // test only checks that each event reaches its old name as well.
+        $container->instance(CreatePostWhenListingStatusChanges::class, new class {
+            public function __call(string $method, array $arguments): void
+            {
+            }
+        });
+        $events = $container->make(Dispatcher::class);
         foreach ($pairs as [$current]) {
             $events->dispatch((new \ReflectionClass($current))->newInstanceWithoutConstructor());
             $this->assertEqualsCanonicalizing(['new', 'old'], $heard[$current] ?? [], $current);
