@@ -32,7 +32,7 @@ class OldEventNamesTest extends TestCase
             });
         }
         $this->extend($event);
-        $this->extension('ernestdefoe-classifieds');
+        $this->extension('flarum-tags', 'ernestdefoe-classifieds');
 
         $events = $this->app()->getContainer()->make(Dispatcher::class);
         foreach ($pairs as [$current]) {
