@@ -131,7 +131,7 @@
     color: #e74c3c;
     font-weight: 700;
     font-size: 12px;
-    margin-left: 2px;
+    margin-inline-start: 2px;
   }
 
   &-row {
@@ -158,14 +158,14 @@
 
     .FormControl {
       width: 100%;
-      padding-left: 32px;
+      padding-inline-start: 32px;
       font-variant-numeric: tabular-nums;
     }
 
     &::before {
       content: attr(data-symbol);
       position: absolute;
-      left: 6px;
+      inset-inline-start: 6px;
       top: 50%;
       transform: translateY(-50%);
       min-width: 22px;
@@ -288,7 +288,7 @@
   &-thumbRemove {
     position: absolute;
     top: 4px;
-    right: 4px;
+    inset-inline-end: 4px;
     width: 22px;
     height: 22px;
     border-radius: 50%;
@@ -307,7 +307,7 @@
   &-thumbPending {
     position: absolute;
     bottom: 4px;
-    left: 4px;
+    inset-inline-start: 4px;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
     border-radius: 4px;
@@ -345,7 +345,7 @@
     margin-top: 6px;
     font-size: 11px;
     color: var(--muted-color);
-    text-align: right;
+    text-align: end;
   }
 }
 
@@ -365,7 +365,7 @@
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
   min-height: 152px;
   margin: 0 0 10px;
-  text-align: left;
+  text-align: start;
 
   &:hover {
     border-color: var(--primary-color);
@@ -510,12 +510,12 @@
   .olx-adcard__date {
     margin: 0;
     position: relative;
-    padding-left: 11px;
+    padding-inline-start: 11px;
 
     &::before {
       content: '';
       position: absolute;
-      left: 0;
+      inset-inline-start: 0;
       top: 50%;
       transform: translateY(-50%);
       width: 3px;
@@ -571,7 +571,7 @@
   &-counter {
     position: absolute;
     bottom: 8px;
-    left: 8px;
+    inset-inline-start: 8px;
     background: rgba(0, 0, 0, 0.65);
     color: #fff;
     padding: 2px 7px;
@@ -631,8 +631,8 @@
     content: '';
     position: absolute;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     height: 3px;
     background: var(--classifieds-tint);
     opacity: 0.55;
@@ -667,7 +667,7 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
-    text-align: left; // override the center alignment Flarum's .Hero applies
+    text-align: start; // override the center alignment Flarum's .Hero applies
     align-items: stretch;
   }
 
@@ -692,7 +692,7 @@
     color: var(--text-color);
     margin: 0 0 8px;
     word-wrap: break-word;
-    text-align: left;
+    text-align: start;
   }
 
   // Price as a strong secondary anchor in primary color
@@ -704,7 +704,7 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.01em;
     margin-bottom: 14px;
-    text-align: left;
+    text-align: start;
   }
 
   // Compact row of tag/label/status chips
@@ -858,9 +858,9 @@
 // Seller card — clean, no border (divider above provides separation)
 .ClassifiedsSellerCard {
   background: transparent;
-  text-align: left;
+  text-align: start;
 
-  &, * { text-align: left; }
+  &, * { text-align: start; }
 
   &-header {
     margin-bottom: 12px;
@@ -902,7 +902,7 @@
     gap: 3px;
     min-width: 0;
     flex: 1;
-    text-align: left;
+    text-align: start;
   }
 
   &-name {
@@ -913,7 +913,7 @@
     transition: color 0.15s ease;
     line-height: 1.2;
     margin-bottom: 2px;
-    text-align: left;
+    text-align: start;
 
     .username { display: inline; }
   }
@@ -1041,8 +1041,8 @@
     transition: opacity 0.15s ease, background 0.15s ease;
     font-size: 12px;
 
-    &--prev { left: 8px; }
-    &--next { right: 8px; }
+    &--prev { inset-inline-start: 8px; }
+    &--next { inset-inline-end: 8px; }
     &:hover { background: rgba(0, 0, 0, 0.8); }
   }
 
@@ -1079,7 +1079,7 @@
   &-counter {
     position: absolute;
     bottom: 8px;
-    right: 10px;
+    inset-inline-end: 10px;
     background: rgba(0, 0, 0, 0.55);
     color: #fff;
     padding: 1px 6px;
@@ -1178,7 +1178,7 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: flex-start;
-    text-align: left;
+    text-align: start;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     color: var(--text-color);
     text-decoration: none;
@@ -1428,7 +1428,7 @@
 
 .ClassifiedsHeroCarousel-mapLabel {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   bottom: 10px;
   z-index: 2;
   padding: 3px 9px;
@@ -1442,7 +1442,7 @@
 
 .ClassifiedsHeroCarousel-expand {
   position: absolute;
-  right: 10px;
+  inset-inline-end: 10px;
   bottom: 10px;
   z-index: 3;
   width: 32px;
@@ -1498,4 +1498,9 @@ body.composing-classifieds .Composer {
   body.composing-classifieds .Composer {
     min-height: 88vh;
   }
+}
+
+// Arrows and chevrons that point along the reading direction (carousel, breadcrumb): flipped on a right-to-left forum.
+:is([class^="Classifieds"], [class*=" Classifieds"]) :is(.fa-chevron-left, .fa-chevron-right, .fa-arrow-left, .fa-arrow-right):dir(rtl) {
+  transform: scaleX(-1);
 }
