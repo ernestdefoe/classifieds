@@ -8,6 +8,12 @@ namespace ErnestDefoe\Classifieds;
 
 use Flarum\Foundation\Paths;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Handler\CurlHandler;
+use GuzzleHttp\Psr7\FnStream;
+use GuzzleHttp\Psr7\Uri;
+use GuzzleHttp\Psr7\UriResolver;
+use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Message\UploadedFileInterface;
 use Symfony\Component\Process\Process;
 
@@ -79,38 +85,10 @@ class SeatMapImporter
      */
     public function fromUrl(string $url): array
     {
-        $this->assertFetchable($url);
+        $bytes = $this->download($url, 15, 3);
 
-        try {
-            $response = (new Client())->get($url, [
-                'timeout' => 15,
-                'headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; Classifieds seat-map import)'],
-                /*
-                 * 🚨 Redirects are followed but bounded, and the scheme is
-                 * pinned. An open redirect on a public site is otherwise a
-                 * clean route back to this server's own network — the guard
-                 * above only ever saw the first hop.
-                 */
-                'allow_redirects' => [
-                    'max' => 3,
-                    'strict' => true,
-                    'referer' => false,
-                    'protocols' => ['http', 'https'],
-                    'on_redirect' => function ($request, $response, $uri) {
-                        $this->assertFetchable((string) $uri);
-                    },
-                ],
-                // Bounded before anything is written: a URL can serve anything.
-                'stream' => false,
-            ]);
-        } catch (\Throwable $e) {
-            throw new SeatMapImportException('fetch_failed', $e->getMessage());
-        }
-
-        $bytes = (string) $response->getBody();
-
-        if ($bytes === '' || strlen($bytes) > self::MAX_BYTES) {
-            throw new SeatMapImportException('fetch_failed', 'empty or oversized response');
+        if ($bytes === '') {
+            throw new SeatMapImportException('fetch_failed', 'empty response');
         }
 
         /*
@@ -133,20 +111,10 @@ class SeatMapImporter
                 throw new SeatMapImportException('page_not_a_chart');
             }
 
-            // The same guard as the first hop: a page can name any address.
-            $this->assertFetchable($asset);
+            // Guarded like the first one: a page can name any address.
+            $bytes = $this->download($asset, 20, 2);
 
-            try {
-                $bytes = (string) (new Client())->get($asset, [
-                    'timeout' => 20,
-                    'headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; Classifieds seat-map import)'],
-                    'allow_redirects' => ['max' => 2, 'strict' => true, 'referer' => false, 'protocols' => ['http', 'https']],
-                ])->getBody();
-            } catch (\Throwable $e) {
-                throw new SeatMapImportException('fetch_failed', $e->getMessage());
-            }
-
-            if ($bytes === '' || strlen($bytes) > self::MAX_BYTES || $this->looksLikeHtml($bytes)) {
+            if ($bytes === '' || $this->looksLikeHtml($bytes)) {
                 // One hop only. A viewer page that leads to another viewer page
                 // is a site this cannot read, and chasing it would be a crawler.
                 throw new SeatMapImportException('page_not_a_chart');
@@ -168,6 +136,64 @@ class SeatMapImporter
         }
 
         return $this->store($tmp);
+    }
+
+    /**
+     * The body behind a public address, over at most so many redirects.
+     *
+     * 🚨 Every hop is checked and then connected to at the address that was
+     * checked. An open redirect on a public site, or a name whose address
+     * changes a moment later, is otherwise a clean route back to this server's
+     * own network.
+     *
+     * @throws SeatMapImportException
+     */
+    protected function download(string $url, int $timeout, int $redirects): string
+    {
+        if (! function_exists('curl_init')) {
+            throw new SeatMapImportException('fetch_failed', 'PHP has no cURL extension');
+        }
+
+        for (; ; $redirects--) {
+            $ip = $this->assertFetchable($url);
+            $uri = new Uri($url);
+            $port = $uri->getPort() ?? ($uri->getScheme() === 'https' ? 443 : 80);
+            $bytes = '';
+
+            try {
+                // cURL by name: Guzzle's own choice can be PHP's streams, which
+                // look the host up again instead of using that address.
+                $response = (new Client(['handler' => new CurlHandler()]))->get($uri, [
+                    'timeout' => $timeout,
+                    'headers' => ['User-Agent' => 'Mozilla/5.0 (compatible; Classifieds seat-map import)'],
+                    'allow_redirects' => false,
+                    // A proxy would look the host up again.
+                    'proxy' => '',
+                    'curl' => [CURLOPT_RESOLVE => [$uri->getHost().':'.$port.':'.$ip]],
+                    // Bounded while it comes in: a URL can serve anything. Taking
+                    // less than it was given makes cURL hang up.
+                    'sink' => FnStream::decorate(Utils::streamFor(''), ['write' => function (string $part) use (&$bytes): int {
+                        if (strlen($bytes) + strlen($part) > self::MAX_BYTES) {
+                            return 0;
+                        }
+                        $bytes .= $part;
+
+                        return strlen($part);
+                    }]),
+                ]);
+                $location = $response->getStatusCode() >= 300 ? $response->getHeaderLine('Location') : '';
+                if ($location === '') {
+                    return $bytes;
+                }
+                $url = (string) UriResolver::resolve($uri, new Uri($location));
+            } catch (GuzzleException|\InvalidArgumentException $e) {
+                throw new SeatMapImportException('fetch_failed', $e->getMessage());
+            }
+
+            if ($redirects < 1) {
+                throw new SeatMapImportException('fetch_failed', 'too many redirects');
+            }
+        }
     }
 
     protected function looksLikeHtml(string $bytes): bool
@@ -370,8 +396,10 @@ class SeatMapImporter
      * address the hostname resolves to is checked — not just the first.
      *
      * @throws SeatMapImportException
+     *
+     * @return string the address to connect to
      */
-    protected function assertFetchable(string $url): void
+    protected function assertFetchable(string $url): string
     {
         $parts = parse_url($url);
 
@@ -389,6 +417,12 @@ class SeatMapImporter
             throw new SeatMapImportException('bad_url');
         }
 
+        // cURL takes a host with a dot at the end for another one than the
+        // address was given for, and looks it up itself.
+        if (str_ends_with($host, '.')) {
+            throw new SeatMapImportException('bad_url');
+        }
+
         $ips = @gethostbynamel($host) ?: [];
 
         if (! $ips) {
@@ -396,10 +430,23 @@ class SeatMapImporter
         }
 
         foreach ($ips as $ip) {
-            if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            if (! self::isPublic($ip)) {
                 throw new SeatMapImportException('private_url');
             }
         }
+
+        return $ips[0];
+    }
+
+    /** An IPv4 address anybody on the internet can reach (only those are looked up). */
+    private static function isPublic(string $ip): bool
+    {
+        // Neither private, loopback, link-local (cloud metadata), shared nor
+        // reserved; below multicast; and not Azure's internal service, whose
+        // address looks public.
+        return filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 | FILTER_FLAG_GLOBAL_RANGE | FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false
+            && (int) $ip < 224
+            && $ip !== '168.63.129.16';
     }
 
     protected function tempFile(): string
