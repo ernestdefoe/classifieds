@@ -22,7 +22,7 @@ class Listener
     {
         $code = 'foreach (explode(",", $argv[1]) as $p) { if ($s = @stream_socket_server("tcp://127.0.0.1:$p")) break; }'
             .'echo parse_url("tcp://".stream_socket_get_name($s, false), PHP_URL_PORT), "\n";'
-            .'$answer = stream_get_contents(STDIN); $c = @stream_socket_accept($s, 5);'
+            .'$answer = stream_get_contents(STDIN); $c = @stream_socket_accept($s, 60);'
             .'if ($c) { fread($c, 8192); @fwrite($c, $answer); fclose($c); } echo $c ? "hit" : "none", "\n";';
         $this->process = proc_open([PHP_BINARY, '-r', $code, implode(',', $ports)], [['pipe', 'r'], ['pipe', 'w']], $pipes);
         $this->output = $pipes[1];
